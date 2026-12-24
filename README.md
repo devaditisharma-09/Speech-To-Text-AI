@@ -1,59 +1,146 @@
-# 🎙️ Speech-to-Text with Speaker Diarization and Sentiment Analysis 🎙️
+# Speech-to-Text AI with Speaker Diarization and Sentiment Analysis
 
- This project showcases a powerful Speech-to-Text system with advanced features like Speaker Diarization, Sentiment Analysis, and integration with Large Language Models (LLMs). We use **WhisperX** for precise transcription and speaker identification, **Vader** for sentiment analysis, and **Groq** for efficient LLM operations.
+## Project Overview
 
- ## 🛠️ Installation and Setup
+An AI-powered speech analysis application that converts audio into text, distinguishes between speakers, analyzes sentiments, and generates conversation feedback using Large Language Models (LLMs).
 
- ### Step 1: Clone the Repository
+The application provides an interactive Streamlit dashboard for audio processing, transcription results, sentiment visualization, and conversation analysis.
 
- Clone this repository to your local machine:
+## Key Features
 
- ```bash
- git clone [https://github.com/your-username/speech-to-text-project.git](https://github.com/NextGenAIGuy/Speech-To-Text-Project.git)
- cd Speech-To-Text-Project
- ```
+- Speech-to-text transcription using WhisperX
+- Speaker diarization to distinguish different speakers
+- Timestamp-based transcription
+- WAV and MP3 audio file support
+- Positive, negative, and neutral sentiment classification
+- Speaker-wise sentiment visualization
+- AI-generated conversation feedback using Groq
+- CSV export of sentiment analysis results
+- Interactive Streamlit dashboard
 
- ### Step 2: Create a Conda Environment
+## Technologies Used
 
- Create a new Conda environment with Python 3.10:
+- Python
+- WhisperX
+- PyTorch and CUDA
+- Pyannote Audio
+- NLTK and VADER
+- Pandas and NumPy
+- Streamlit
+- Matplotlib and Seaborn
+- LangChain
+- Groq API
+- Hugging Face
 
- ```bash
- conda create --name speech-to-text-env python=3.10
- conda activate speech-to-text-env
- ```
+## System Workflow
 
- ### Step 3: Install Dependencies
+1. Upload an audio file.
+2. Convert speech into text using WhisperX.
+3. Align transcription with audio timestamps.
+4. Identify different speakers using speaker diarization.
+5. Perform sentiment analysis using VADER.
+6. Generate conversation feedback using an LLM.
+7. Display results through the Streamlit dashboard.
 
- Install the required Python packages using `pip`:
+## Project Structure
 
- ```bash
- pip install -r requirements.txt
- ```
+- `app.py` - Streamlit dashboard
+- `main.py` - Main audio processing pipeline
+- `audio_to_text.py` - Audio transcription and speaker diarization
+- `sentiment_analysis.py` - Sentiment scoring and classification
+- `speaker_identification.py` - Speaker label mapping
+- `feedback_generation.py` - LLM-based conversation feedback
+- `requirements.txt` - Project dependencies
+- `test.ipynb` - Experimental notebook
 
- If you encounter any issues with the installation, you can install WhisperX directly:
+## Installation and Setup
 
- ```bash
- pip install whisperx
- ```
+### Prerequisites
 
- ## 🚀 Usage
+- Python 3.10
+- NVIDIA GPU with CUDA support
+- FFmpeg
+- Hugging Face access token
+- Groq API key
 
- With the environment set up and dependencies installed, you can run the project to transcribe audio, identify speakers, and perform sentiment analysis.
+### Step 1: Clone the Repository
 
- ### Example Command
+```bash
+git clone https://github.com/devaditisharma-09/Speech-To-Text-AI.git
+cd Speech-To-Text-AI
+```
 
- ```bash
- python app.py
- ```
+### Step 2: Create a Virtual Environment
 
- This command will:
- - Transcribe the audio file using **WhisperX**.
- - Identify and diarize different speakers in the audio.
- - Perform sentiment analysis on the transcribed text using **Vader**.
- - Utilize **Groq** for handling large language models, if applicable.
+```bash
+conda create -n speech-ai python=3.10
+conda activate speech-ai
+```
 
- ## 🧩 Key Components
+### Step 3: Install Dependencies
 
- - **WhisperX**: For Speech-to-Text and Speaker Diarization.
- - **Vader**: For Sentiment Analysis.
- - **Groq**: For efficient Large Language Model integration.
+```bash
+pip install -r requirements.txt
+pip install matplotlib
+```
+
+### Step 4: Configure Environment Variables
+
+Create a `.env` file in the project directory:
+
+```env
+HF_TOKEN=your_huggingface_token
+groq_api_key=your_groq_api_key
+```
+
+Keep API credentials private and do not commit the .env file.
+
+Ensure access to the required Hugging Face diarization models and install a CUDA-compatible PyTorch version.
+
+### Step 5: Create the Upload Directory
+
+```bash
+mkdir uploaded_files
+```
+
+### Step 6: Run the Application
+
+```bash
+streamlit run app.py
+```
+
+Upload a WAV or MP3 audio file to begin analysis.
+
+The default audio option requires a local sample audio file.
+
+## Applications
+
+- Meeting and conversation analysis
+- Interview transcription
+- Podcast analysis
+- Speaker-wise sentiment analysis
+- AI-assisted conversation review
+
+## Current Limitations
+
+- The current transcription implementation requires a CUDA-enabled GPU.
+- Conversation feedback requires internet connectivity and API access.
+- Transcription accuracy depends on audio quality.
+- Sentiment classification may not accurately capture sarcasm or complex emotions.
+- Speaker diarization distinguishes speakers but does not verify their real identities.
+
+## Future Improvements
+
+- CPU-based transcription support
+- Real-time audio transcription
+- Improved multilingual sentiment analysis
+- Downloadable conversation reports
+- Enhanced error handling
+
+## Credits and License
+
+The supplied project documentation references:
+https://github.com/NextGenAIGuy/Speech-To-Text-Project
+
+This project includes an Apache 2.0 license. Original attribution and applicable license notices should be retained.
+
